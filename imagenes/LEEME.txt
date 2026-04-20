@@ -1,0 +1,4 @@
+Reemplaza este archivo con tus fotos:
+- foto1.png
+- foto2.png
+- foto3.png

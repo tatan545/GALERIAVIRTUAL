@@ -3,167 +3,744 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Entre el Petróleo y la Vida — Cristo Petrolero</title>
-<link rel="stylesheet" href="style.css" />
+<title>Blog Académico · Ambiente y Desarrollo Sostenible · Jerys Marcela Orjuela Cuevas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:      #0e1a0f;
+  --forest:   #1c3a1e;
+  --moss:     #2e5e32;
+  --sage:     #4a7c50;
+  --leaf:     #6aab5e;
+  --mist:     #d4e8c2;
+  --cream:    #f4efe3;
+  --parchment:#ebe4d4;
+  --rust:     #8b3a1a;
+  --amber:    #c46e22;
+  --sand:     #e8d5b0;
+  --white:    #fdfaf4;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed; z-index: 9999; pointer-events: none;
+  width: 10px; height: 10px;
+  background: var(--leaf); border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s, background .25s;
+}
+.cursor-ring {
+  position: fixed; z-index: 9998; pointer-events: none;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--sage); border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s, border-color .25s;
+  opacity: 0.7;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  background: rgba(14, 26, 15, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(106,171,94,0.15);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--mist);
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--leaf);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.5; }
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: rgba(212,232,194,0.5); text-decoration: none;
+  font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--mist); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 5rem;
+  position: relative; background: var(--forest); overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0.055;
+}
+.hero-grid svg { width: 100%; height: 100%; }
+.hero-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 75% 35%, rgba(106,171,94,0.1) 0%, transparent 70%);
+}
+.hero-deco {
+  position: absolute; right: -1rem; top: 50%; transform: translateY(-55%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(16rem, 28vw, 26rem); font-weight: 300; font-style: italic;
+  color: rgba(106,171,94,0.055); line-height: 1;
+  user-select: none; pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2; padding: 0 4rem; max-width: 960px;
+}
+.hero-over {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 2rem;
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--leaf); font-weight: 500;
+}
+.hero-over::before { content: ''; width: 36px; height: 1px; background: var(--leaf); opacity: 0.7; }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 300; line-height: 1.04;
+  color: var(--white); margin-bottom: 0.2rem;
+}
+.hero-title em { font-style: italic; color: var(--mist); font-weight: 300; }
+.hero-title strong { font-weight: 600; color: var(--leaf); display: block; }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-style: italic;
+  color: rgba(212,232,194,0.55); margin: 1.5rem 0 2.8rem;
+  max-width: 600px; line-height: 1.65;
+}
+.hero-meta { display: flex; flex-wrap: wrap; }
+.hm {
+  padding: 0.85rem 1.7rem;
+  border: 1px solid rgba(106,171,94,0.18);
+  border-right: none;
+}
+.hm:first-child { border-left: 1px solid rgba(106,171,94,0.18); }
+.hm:last-child  { border-right: 1px solid rgba(106,171,94,0.18); }
+.hm-l { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 3px; }
+.hm-v { font-size: 0.82rem; color: var(--mist); }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(106,171,94,0.35); font-size: 0.62rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after { content: '↓'; font-size: 1rem; }
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(7px); }
+}
+
+/* INTRO */
+#intro {
+  background: var(--white); padding: 7rem 4rem 6rem; position: relative;
+}
+#intro::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(to bottom, var(--leaf) 0%, transparent 100%);
+}
+.intro-inner { max-width: 900px; margin: 0 auto; }
+.slabel {
+  font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sage); font-weight: 500;
+  display: flex; align-items: center; gap: 14px; margin-bottom: 1.2rem;
+}
+.slabel::before { content: ''; width: 28px; height: 1px; background: var(--sage); }
+.intro-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 400;
+  color: var(--forest); line-height: 1.2; margin-bottom: 2.5rem;
+}
+.intro-h em { font-style: italic; color: var(--moss); }
+.intro-cols {
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem;
+  align-items: start; margin-bottom: 3.5rem;
+}
+.itext p {
+  font-size: 0.97rem; line-height: 1.9; color: #3d3d3d;
+  font-weight: 300; margin-bottom: 1.2rem;
+}
+.itext p strong { color: var(--forest); font-weight: 500; }
+.iaside {
+  border-left: 2px solid var(--mist); padding-left: 2rem;
+}
+.aq {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-style: italic; color: var(--moss);
+  line-height: 1.5; margin-bottom: 1rem;
+}
+.aa { font-size: 0.75rem; color: var(--sage); letter-spacing: 0.06em; }
+
+/* Temas vistos - pills */
+.temas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  margin-bottom: 3rem;
+}
+.tema-pill {
+  background: var(--cream); border: 1px solid var(--parchment);
+  border-left: 3px solid var(--leaf);
+  padding: 1rem 1.2rem; border-radius: 2px;
+}
+.tema-pill .tp-n { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-bottom: 4px; }
+.tema-pill .tp-t { font-size: 0.87rem; color: var(--forest); font-weight: 500; line-height: 1.35; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--parchment);
+  border: 1px solid var(--parchment); overflow: hidden;
+}
+.sb {
+  background: var(--white); padding: 1.8rem 1.4rem; text-align: center;
+  transition: background .2s;
+}
+.sb:hover { background: var(--cream); }
+.sn {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 600; color: var(--moss);
+  line-height: 1; margin-bottom: 0.35rem;
+}
+.sl { font-size: 0.73rem; color: #999; line-height: 1.4; max-width: 110px; margin: 0 auto; }
+
+/* TRABAJOS */
+#trabajos { padding: 6rem 4rem; background: var(--cream); }
+.t-inner { max-width: 1100px; margin: 0 auto; }
+.t-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 3rem; gap: 2rem;
+}
+.t-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.7rem); font-weight: 400;
+  color: var(--forest); line-height: 1.2;
+}
+.t-note { font-size: 0.8rem; color: #999; max-width: 300px; text-align: right; line-height: 1.7; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+/* CARD */
+.card {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.065);
+  border-radius: 2px; overflow: hidden;
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  position: relative;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+}
+.card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--leaf);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+.card:hover { transform: translateY(-7px); box-shadow: 0 22px 55px rgba(0,0,0,0.11); }
+.card:hover::after { transform: scaleX(1); }
+
+.ch {
+  padding: 2rem 2rem 1.6rem; position: relative;
+  min-height: 168px; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.ch.g1 { background: #1c3a1e; }
+.ch.g2 { background: #243d1e; }
+.ch.g3 { background: #1e3530; }
+.ch.g4 { background: #302a1a; }
+
+.ch-pat { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ch-num {
+  position: absolute; top: 1rem; right: 1.4rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,0.055); line-height: 1; user-select: none;
+}
+
+/* Lugar badge */
+.ch-lugar {
+  position: absolute; top: 1rem; left: 1.4rem;
+  font-size: 0.58rem; letter-spacing: 0.13em; text-transform: uppercase;
+  color: rgba(212,232,194,0.45);
+  display: flex; align-items: center; gap: 5px;
+}
+.ch-lugar::before { content: '◉'; font-size: 0.55rem; color: var(--leaf); opacity: 0.7; }
+
+.ch-tag {
+  display: inline-block;
+  border: 1px solid rgba(106,171,94,0.3); color: var(--leaf);
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 3px 9px; margin-bottom: 0.8rem; width: fit-content;
+}
+.ch-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400; color: var(--white); line-height: 1.25;
+}
+.ch-title em { font-style: italic; color: var(--mist); }
+
+.cb { padding: 1.5rem 2rem 1.8rem; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+.cdesc { font-size: 0.88rem; line-height: 1.78; color: #595959; font-weight: 300; flex: 1; }
+.cfoot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 0.9rem; border-top: 1px solid var(--parchment);
+}
+.cfi { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #bbb; }
+.ficon {
+  width: 26px; height: 34px; background: var(--parchment); border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem; font-weight: 600; color: var(--rust);
+  position: relative; letter-spacing: 0.03em;
+}
+.ficon::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  border-left: 7px solid var(--cream); border-bottom: 7px solid var(--sand);
+  width: 0; height: 0;
+}
+.cbtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--forest); color: var(--mist);
+  font-size: 0.76rem; font-weight: 500; padding: 8px 16px;
+  border-radius: 2px; letter-spacing: 0.04em;
+  transition: background .2s, color .2s;
+}
+.cbtn:hover { background: var(--moss); color: var(--white); }
+.cbtn svg { transition: transform .2s; }
+.cbtn:hover svg { transform: translateX(3px); }
+
+/* Tarjeta ancha */
+.card.wide { grid-column: span 2; }
+.card.wide .ch { min-height: 190px; }
+.card.wide .ch-title { font-size: 1.8rem; }
+.card.wide .cb { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+
+/* Autor badge en card */
+.autor-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(106,171,94,0.08); border: 1px solid rgba(106,171,94,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 0.67rem; color: var(--sage); margin-bottom: 0.7rem; width: fit-content;
+}
+.autor-badge::before { content: '✎'; font-size: 0.65rem; }
+
+/* TEMAS BANNER */
+#temas {
+  background: var(--forest); padding: 5rem 4rem; position: relative; overflow: hidden;
+}
+#temas::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 20% 50%, rgba(106,171,94,0.07) 0%, transparent 70%);
+}
+.temas-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.temas-inner .slabel { color: var(--leaf); margin-bottom: 2rem; }
+.temas-inner .slabel::before { background: var(--leaf); }
+.temas-banner-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 300;
+  color: var(--white); line-height: 1.25; margin-bottom: 2.5rem;
+}
+.temas-banner-h em { font-style: italic; color: var(--mist); }
+.temas-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+}
+.tl-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.2rem 1.4rem;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(106,171,94,0.12);
+  border-radius: 2px;
+}
+.tl-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 300; font-style: italic;
+  color: rgba(106,171,94,0.3); line-height: 1; flex-shrink: 0; width: 2rem;
+}
+.tl-text .tl-cat { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 3px; }
+.tl-text .tl-name { font-size: 0.92rem; color: var(--mist); font-weight: 400; line-height: 1.35; }
+
+/* CIERRE */
+#cierre {
+  background: var(--forest); padding: 6rem 4rem; position: relative; overflow: hidden;
+  border-top: 1px solid rgba(106,171,94,0.1);
+}
+#cierre::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 75% at 80% 50%, rgba(106,171,94,0.09) 0%, transparent 70%);
+}
+.ci { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.ci-orn {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+  color: rgba(106,171,94,0.22); margin-bottom: 1rem; display: block;
+}
+.ci-h {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300;
+  color: var(--white); margin-bottom: 1.5rem; line-height: 1.3;
+}
+.ci-h em { font-style: italic; color: var(--mist); }
+.ci-p {
+  font-size: 0.93rem; line-height: 1.9;
+  color: rgba(212,232,194,0.55); font-weight: 300; margin-bottom: 2.5rem;
+}
+.ci-firma {
+  display: inline-block;
+  border-top: 1px solid rgba(106,171,94,0.22); padding-top: 1.2rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+  font-style: italic; color: var(--sage);
+}
+
+footer {
+  background: var(--ink); padding: 1.4rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+footer p { font-size: 0.7rem; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+.fbadge { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+
+/* Reveal */
+.rev { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.rev.on { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+
+@media (max-width: 780px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 1.8rem; }
+  #intro { padding: 5rem 1.8rem 4rem; }
+  .intro-cols { grid-template-columns: 1fr; gap: 2rem; }
+  .temas-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  #trabajos { padding: 5rem 1.5rem; }
+  #temas { padding: 4rem 1.8rem; }
+  .temas-list { grid-template-columns: 1fr; }
+  .t-head { flex-direction: column; align-items: flex-start; }
+  .t-note { text-align: left; max-width: 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .card.wide, .card.wide .cb { grid-column: span 1; grid-template-columns: 1fr; }
+  #cierre { padding: 5rem 1.8rem; }
+  footer { flex-direction: column; gap: .5rem; padding: 1.4rem 1.8rem; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
 <nav>
-  <div class="logo">🌿 Fotografía Ambiental</div>
-  <a href="#intro">Inicio</a>
-  <a href="#galeria">Galería</a>
-  <a href="#datos">Datos</a>
-  <a href="#cierre">Reflexión</a>
+  <div class="nav-logo"><div class="nav-dot"></div>Blog Académico · Ambiente y Desarrollo Sostenible</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Inicio</a></li>
+    <li><a href="#temas">Temas</a></li>
+    <li><a href="#trabajos">Trabajos</a></li>
+    <li><a href="#cierre">Acerca de</a></li>
+  </ul>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-badge">Diagnóstico de Problemáticas Locales · Contraste de Paisajes</div>
-  <h1>Entre el <span>Petróleo</span> y la Vida</h1>
-  <p>Cristo Petrolero — Barrancabermeja, Santander, Colombia</p>
-  <p>Un paisaje donde la naturaleza y la industria conviven en tensión permanente</p>
-  <p>JERYS MARCELA ORJUELA CUEVAS</p>
-  <div class="hero-meta">Ambiente y Desarrollo Sostenible · Corte 2 · 2026</div>
-  <div class="scroll-hint">↓ desplázate para ver</div>
+  <div class="hero-grid">
+    <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(106,171,94,1)" stroke-width=".5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g)"/>
+    </svg>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-deco">∂</div>
+
+  <div class="hero-content">
+    <div class="hero-over">Ambiente &amp; Desarrollo Sostenible · Corte 1 &amp; 2 · 2026</div>
+    <h1 class="hero-title">
+      Blog de <em>Temas y</em><br>
+      <strong>Trabajos de Clase</strong>
+    </h1>
+    <p class="hero-sub">Un recorrido por los contenidos, reflexiones y trabajos de campo desarrollados durante los cortes uno y dos de la materia Ambiente y Desarrollo Sostenible.</p>
+    <div class="hero-meta">
+      <div class="hm"><span class="hm-l">Materia</span><span class="hm-v">Ambiente y Desarrollo Sostenible</span></div>
+        <div class="hm"><span class="hm-l">Estudiante</span><span class="hm-v">Jerys Marcela Orjuela Cuevas</span></div>
+        <div class="hm"><span class="hm-l">Estudiante</span><span class="hm-v">Danna Valentina Rodriguez Mantilla</span></div>
+      <div class="hm"><span class="hm-l">Cortes</span><span class="hm-v">Corte 1 &amp; 2 · 2026</span></div>
+      <div class="hm"><span class="hm-l">Trabajos</span><span class="hm-v">4 entregas documentadas</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">desplázate</div>
 </div>
 
 <!-- INTRO -->
 <section id="intro">
-  <div class="section-label">Introducción</div>
-  <div class="section-title">¿Qué documenta este trabajo?</div>
-  <div class="intro-text">
-    El Cristo Petrolero es uno de los íconos más representativos de Barrancabermeja. Ubicado en una laguna artificial rodeada de vegetación tropical, esta escultura coexiste visualmente con las torres y chimeneas de la Refinería de Ecopetrol. Este contraste entre naturaleza, fe e industria es el centro de este proyecto fotográfico, que busca evidenciar la tensión ambiental que vive la ciudad petrolera más importante de Colombia.
-  </div>
+  <div class="intro-inner">
+    <div class="slabel">¿De qué trata este blog?</div>
+    <h2 class="intro-h">Un espacio para recorrer los<br><em>temas y trabajos vistos en clase</em></h2>
+    <div class="intro-cols">
+      <div class="itext rev">
+        <p>Este blog es el resultado de un proceso de aprendizaje sobre <strong>ambiente y desarrollo sostenible</strong>. Aquí se reúnen los principales temas trabajados en clase durante el corte 1 y el corte 2: conceptos, enfoques teóricos, debates actuales y ejercicios prácticos que permiten entender la compleja relación entre el ser humano, el territorio y el medio ambiente.</p>
+        <p>A lo largo de los dos cortes se abordaron temáticas como <strong>los tipos de contaminación</strong> (hídrica, atmosférica, del suelo), los <strong>modelos de desarrollo sostenible</strong>, el análisis crítico de los contextos ambientales locales y las <strong>estrategias de sostenibilidad</strong> aplicables desde distintos espacios — incluyendo la universidad misma como escenario de transformación.</p>
+        <p>Los cuatro trabajos de campo documentados aquí son una muestra de esa exploración: cada uno aborda un problema ambiental real desde la investigación, la fotografía y la reflexión académica. Son ejercicios que buscan conectar la teoría con la realidad del entorno.</p>
+      </div>
+      <div class="iaside rev d2">
+        <p class="aq">"Conocer los problemas ambientales del entorno es el primer paso para imaginar alternativas sostenibles."</p>
+        <p class="aa">— Reflexión del curso · Ambiente y Desarrollo Sostenible · 2026</p>
+      </div>
+    </div>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-num">250K</div>
-      <div class="stat-lbl">barriles procesados por día en Ecopetrol</div>
+    <!-- Temas vistos -->
+    <div class="slabel" style="margin-bottom:1.2rem;">Algunos temas vistos en los dos cortes</div>
+    <div class="temas-grid rev">
+      <div class="tema-pill"><div class="tp-n">Corte 1</div><div class="tp-t">Conceptos de Desarrollo Sostenible</div></div>
+      <div class="tema-pill"><div class="tp-n">Corte 1</div><div class="tp-t">Tipos y fuentes de contaminación</div></div>
+      <div class="tema-pill"><div class="tp-n">Corte 1</div><div class="tp-t">Contaminación hídrica y calidad del agua</div></div>
+      <div class="tema-pill"><div class="tp-n">Corte 2</div><div class="tp-t">Contaminación atmosférica y del suelo</div></div>
+      <div class="tema-pill"><div class="tp-n">Corte 2</div><div class="tp-t">Diagnóstico ambiental de contextos locales</div></div>
+      <div class="tema-pill"><div class="tp-n">Corte 2</div><div class="tp-t">Sostenibilidad universitaria y gestión ambiental</div></div>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">~70%</div>
-      <div class="stat-lbl">del PIB local depende del petróleo</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">1.528 km</div>
-      <div class="stat-lbl">longitud del río Magdalena</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">100+ años</div>
-      <div class="stat-lbl">de actividad petrolera en la región</div>
+
+    <div class="stats-row" style="margin-top:2rem;">
+      <div class="sb rev"><div class="sn">2</div><div class="sl">cortes académicos documentados</div></div>
+      <div class="sb rev d1"><div class="sn">4</div><div class="sl">trabajos de campo realizados</div></div>
+      <div class="sb rev d2"><div class="sn">3+</div><div class="sl">contextos y lugares explorados</div></div>
+      <div class="sb rev d3"><div class="sn">∞</div><div class="sl">razones para cuidar el territorio</div></div>
     </div>
   </div>
 </section>
 
-<!-- GALERÍA -->
-<section id="galeria">
-  <div class="section-label">Galería fotográfica</div>
-  <div class="section-title">Las 3 fotografías</div>
-
-  <!-- FOTO 1 -->
-  <div class="foto-card">
-    <img class="foto-img" src="imagenes/foto1.jpg" alt="El Contraste — Cristo Petrolero" />
-    <div class="foto-body">
-      <div class="foto-num">Fotografía 01 de 03</div>
-      <div class="badge badge-red">Contaminación hídrica</div>
-      <div class="foto-title">"El Contraste"</div>
-      <div class="foto-desc">
-        Vista panorámica donde conviven la laguna, la vegetación nativa y las torres de la refinería de Ecopetrol al fondo. Una sola imagen que resume la realidad ambiental de Barrancabermeja: naturaleza e industria en tensión permanente.
+<!-- TEMAS CORTE 1 Y 2 -->
+<section id="temas">
+  <div class="temas-inner">
+    <div class="slabel">Contenidos del curso</div>
+    <h2 class="temas-banner-h">Temas recorridos a lo largo de<br><em>los dos cortes académicos</em></h2>
+    <div class="temas-list">
+      <div class="tl-item rev">
+        <div class="tl-num">1</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 1 · Fundamentos</div>
+          <div class="tl-name">Desarrollo sostenible: definición, principios y enfoques globales (Agenda 2030, ODS)</div>
+        </div>
       </div>
-      <div class="ficha">
-        <div class="ficha-header">Ficha técnica ambiental</div>
-        <div class="ficha-row"><span class="ficha-key">Lugar</span><span class="ficha-val">Cristo Petrolero, Barrancabermeja</span></div>
-        <div class="ficha-row"><span class="ficha-key">Fecha</span><span class="ficha-val">Abril 2026</span></div>
-        <div class="ficha-row"><span class="ficha-key">Problema ambiental</span><span class="ficha-val">Contaminación por actividad petrolera</span></div>
-        <div class="ficha-row"><span class="ficha-key">Dato científico</span><span class="ficha-val">El río Magdalena recibe ~20.000 m³/día de vertimientos industriales en esta zona</span></div>
-        <div class="ficha-row"><span class="ficha-key">Mensaje</span><span class="ficha-val">La industria y la naturaleza coexisten en conflicto silencioso</span></div>
-        <div class="ficha-row"><span class="ficha-key">Ficha ética</span><span class="ficha-val">Tomada en espacio público · uso académico</span></div>
+      <div class="tl-item rev d1">
+        <div class="tl-num">2</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 1 · Contaminación</div>
+          <div class="tl-name">Tipos de contaminación: hídrica, atmosférica, del suelo y visual — fuentes y consecuencias</div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- FOTO 2 -->
-  <div class="foto-card">
-    <img class="foto-img" src="imagenes/foto2.png" alt="El Agua Enferma" />
-    <div class="foto-body">
-      <div class="foto-num">Fotografía 02 de 03</div>
-      <div class="badge badge-red">Eutrofización</div>
-      <div class="foto-title">"El Agua Enferma"</div>
-      <div class="foto-desc">
-        El color verdoso de la laguna evidencia un proceso de eutrofización: exceso de nutrientes y contaminantes que generan proliferación de algas y cianobacterias. Las chimeneas al fondo conectan visualmente la causa con el efecto.
+      <div class="tl-item rev d2">
+        <div class="tl-num">3</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 1 · Agua</div>
+          <div class="tl-name">Ciclo del agua, calidad hídrica, indicadores de contaminación y efectos en la salud pública</div>
+        </div>
       </div>
-      <div class="ficha">
-        <div class="ficha-header">Ficha técnica ambiental</div>
-        <div class="ficha-row"><span class="ficha-key">Lugar</span><span class="ficha-val">Laguna Cristo Petrolero, Barrancabermeja</span></div>
-        <div class="ficha-row"><span class="ficha-key">Fecha</span><span class="ficha-val">Abril 2026</span></div>
-        <div class="ficha-row"><span class="ficha-key">Problema ambiental</span><span class="ficha-val">Eutrofización y contaminación hídrica</span></div>
-        <div class="ficha-row"><span class="ficha-key">Dato científico</span><span class="ficha-val">Las cianobacterias producen toxinas dañinas para la fauna acuática y la salud humana</span></div>
-        <div class="ficha-row"><span class="ficha-key">Mensaje</span><span class="ficha-val">Lo que parece bello puede ser una señal de alarma ambiental</span></div>
-        <div class="ficha-row"><span class="ficha-key">Ficha ética</span><span class="ficha-val">Tomada en espacio público · uso académico</span></div>
+      <div class="tl-item rev d3">
+        <div class="tl-num">4</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 2 · Territorio</div>
+          <div class="tl-name">Diagnóstico ambiental local: metodologías de análisis, trabajo de campo y registro fotográfico</div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- FOTO 3 -->
-  <div class="foto-card">
-    <img class="foto-img" src="imagenes/foto3.png" alt="Fe y Petróleo" />
-    <div class="foto-body">
-      <div class="foto-num">Fotografía 03 de 03</div>
-      <div class="badge badge-blue">Identidad territorial</div>
-      <div class="foto-title">"Fe y Petróleo"</div>
-      <div class="foto-desc">
-        La estatua del Cristo Petrolero, con los brazos abiertos hacia el cielo, y las chimeneas industriales de fondo. Una imagen que simboliza la identidad de una ciudad construida sobre el petróleo y su búsqueda de equilibrio con el entorno natural.
+      <div class="tl-item rev">
+        <div class="tl-num">5</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 2 · Industria</div>
+          <div class="tl-name">Actividad extractiva y sus impactos ambientales: el modelo petrolero en Colombia</div>
+        </div>
       </div>
-      <div class="ficha">
-        <div class="ficha-header">Ficha técnica ambiental</div>
-        <div class="ficha-row"><span class="ficha-key">Lugar</span><span class="ficha-val">Cristo Petrolero, Barrancabermeja</span></div>
-        <div class="ficha-row"><span class="ficha-key">Fecha</span><span class="ficha-val">Abril 2026</span></div>
-        <div class="ficha-row"><span class="ficha-key">Problema ambiental</span><span class="ficha-val">Impacto ambiental de la industria petrolera</span></div>
-        <div class="ficha-row"><span class="ficha-key">Dato científico</span><span class="ficha-val">Ecopetrol procesa ~250.000 barriles/día, siendo la refinería más grande de Colombia</span></div>
-        <div class="ficha-row"><span class="ficha-key">Mensaje</span><span class="ficha-val">¿Puede la naturaleza sobrevivir a la sombra de la industria?</span></div>
-        <div class="ficha-row"><span class="ficha-key">Ficha ética</span><span class="ficha-val">Tomada en espacio público · uso académico</span></div>
+      <div class="tl-item rev d1">
+        <div class="tl-num">6</div>
+        <div class="tl-text">
+          <div class="tl-cat">Corte 2 · Sostenibilidad</div>
+          <div class="tl-name">Gestión ambiental en espacios universitarios: prácticas sostenibles y propuestas de mejora</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DATOS -->
-<section id="datos">
-  <div class="section-label">Investigación</div>
-  <div class="section-title">Contexto ambiental de Barrancabermeja</div>
-  <div class="contexto-box">
-    <p>
-      Barrancabermeja es la capital petrolera de Colombia. La Refinería de Ecopetrol, en operación desde 1922, ha transformado profundamente el paisaje, la economía y el ecosistema de la región del Magdalena Medio. Con más de 250.000 barriles procesados por día, es la refinería más grande del país.
-    </p>
-    <p>
-      El río Magdalena, que bordea la ciudad, ha sido históricamente receptor de vertimientos industriales y domésticos. Estudios del IDEAM han documentado presencia de hidrocarburos, metales pesados y altos niveles de demanda bioquímica de oxígeno (DBO) en tramos cercanos a la refinería.
-    </p>
-    <p>
-      La laguna del Cristo Petrolero refleja visualmente esta convivencia entre el desarrollo económico y el deterioro ambiental progresivo. El color verdoso del agua es evidencia de eutrofización, un fenómeno donde el exceso de nutrientes y contaminantes promueve el crecimiento descontrolado de algas y cianobacterias, afectando la biodiversidad acuática y la calidad del agua.
-    </p>
+<!-- TRABAJOS -->
+<section id="trabajos">
+  <div class="t-inner">
+    <div class="slabel">Portafolio académico</div>
+    <div class="t-head">
+      <h2 class="t-title">Los cuatro<br>trabajos de campo</h2>
+      <p class="t-note">Cada trabajo explora un problema ambiental real desde diferentes contextos y metodologías. Haz clic para abrir el PDF completo.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- 01 ANCHO -->
+      <a href="doc/radiografia-de-la-contaminacion.pdf" target="_blank" class="card wide rev">
+        <div class="ch g1">
+          <div class="ch-pat">
+            <svg width="100%" height="100%" viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice">
+              <circle cx="720" cy="-30" r="210" fill="none" stroke="rgba(106,171,94,0.07)" stroke-width="1"/>
+              <circle cx="720" cy="-30" r="150" fill="none" stroke="rgba(106,171,94,0.055)" stroke-width="1"/>
+              <circle cx="720" cy="-30" r="90" fill="none" stroke="rgba(106,171,94,0.04)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="ch-num">01</div>
+          <div class="ch-lugar">UTS · Bucaramanga</div>
+          <div class="ch-tag">Investigación</div>
+          <div class="ch-title">Radiografía de la <em>Contaminación</em></div>
+        </div>
+        <div class="cb">
+          <div>
+            <div class="autor-badge">Jerys Marcela Orjuela Cuevas</div>
+            <p class="cdesc">Un diagnóstico de las principales fuentes y tipos de contaminación abordados en la materia, desarrollado en el contexto de la UTS Bucaramanga. El trabajo analiza indicadores de contaminación hídrica, atmosférica y del suelo, conectando los conceptos teóricos vistos en el corte 1 con evidencias concretas del entorno local. Una primera aproximación sistemática al problema ambiental desde la evidencia científica y visual.</p>
+          </div>
+          <div class="cfoot">
+            <div class="cfi"><div class="ficon">PDF</div><span>Documento completo</span></div>
+            <span class="cbtn">Abrir documento <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 -->
+      <a href="doc/galeria-de-fotos-de-contaminacion-en-barrios.pdf" target="_blank" class="card rev d1">
+        <div class="ch g2">
+          <div class="ch-pat">
+            <svg width="100%" height="100%" viewBox="0 0 400 168" preserveAspectRatio="xMidYMid slice">
+              <line x1="0" y1="168" x2="400" y2="0" stroke="rgba(106,171,94,0.07)" stroke-width="55"/>
+            </svg>
+          </div>
+          <div class="ch-num">02</div>
+          <div class="ch-lugar">Bucaramanga</div>
+          <div class="ch-tag">Galería fotográfica</div>
+          <div class="ch-title">Galería: Contaminación<br>en <em>Barrios</em></div>
+        </div>
+        <div class="cb">
+          <div>
+            <div class="autor-badge">Valentina</div>
+            <p class="cdesc">Registro fotográfico de las afectaciones ambientales visibles en barrios de Bucaramanga. Las imágenes documentan la contaminación en zonas residenciales, canales, quebradas y espacios públicos, dando rostro concreto a los problemas que se estudian teóricamente en clase.</p>
+          </div>
+          <div class="cfoot">
+            <div class="cfi"><div class="ficon">PDF</div><span>Galería fotográfica</span></div>
+            <span class="cbtn">Ver galería <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03 -->
+      <a href="doc/galeria-de-fotos-del-cristo-petrolero.pdf" target="_blank" class="card rev d2">
+        <div class="ch g3">
+          <div class="ch-pat">
+            <svg width="100%" height="100%" viewBox="0 0 400 168" preserveAspectRatio="xMidYMid slice">
+              <rect x="290" y="10" width="180" height="180" rx="90" fill="rgba(106,171,94,0.06)"/>
+            </svg>
+          </div>
+          <div class="ch-num">03</div>
+          <div class="ch-lugar">Barrancabermeja, Santander</div>
+          <div class="ch-tag">Fotografía ambiental</div>
+          <div class="ch-title">Galería: El <em>Cristo Petrolero</em></div>
+        </div>
+        <div class="cb">
+          <div>
+            <div class="autor-badge">Jerys Marcela Orjuela Cuevas</div>
+            <p class="cdesc">El Cristo Petrolero como símbolo donde convergen naturaleza, fe e industria extractiva. Documentación fotográfica del contraste visual entre la laguna, la vegetación tropical y las chimeneas de Ecopetrol — un encuadre que ilustra de forma poderosa los temas de industria e impacto ambiental estudiados en el corte 2.</p>
+          </div>
+          <div class="cfoot">
+            <div class="cfi"><div class="ficon">PDF</div><span>Galería fotográfica</span></div>
+            <span class="cbtn">Ver galería <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 04 ANCHO -->
+      <a href="doc/ambiente-sostenible-en-la-universidad.pdf" target="_blank" class="card wide rev d3">
+        <div class="ch g4">
+          <div class="ch-pat">
+            <svg width="100%" height="100%" viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice">
+              <polygon points="800,0 800,190 480,190" fill="rgba(196,110,34,0.07)"/>
+            </svg>
+          </div>
+          <div class="ch-num">04</div>
+          <div class="ch-lugar">UTS · Bucaramanga</div>
+          <div class="ch-tag">Sostenibilidad</div>
+          <div class="ch-title">Ambiente Sostenible <em>en la Universidad</em></div>
+        </div>
+        <div class="cb">
+          <div>
+            <div class="autor-badge">Jerys Marcela Orjuela Cuevas-Danna Valentina Rodriguez Mantilla</div>
+            <p class="cdesc">Exploración de las prácticas y posibilidades de sostenibilidad ambiental dentro del campus de la UTS. Un diagnóstico que mira hacia adentro: ¿qué tan sostenible es el espacio académico donde se aprende sobre sostenibilidad? Propuestas, hallazgos y reflexiones para transformar la universidad en un modelo de gestión ambiental responsable — cerrando el ciclo entre teoría y práctica del curso.</p>
+          </div>
+          <div class="cfoot">
+            <div class="cfi"><div class="ficon">PDF</div><span>Documento completo</span></div>
+            <span class="cbtn">Abrir documento <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+    </div>
   </div>
 </section>
 
 <!-- CIERRE -->
 <section id="cierre">
-  <div class="cierre">
-    <div class="section-label" style="color:#5a8a5a; margin-bottom:1rem;">Reflexión final</div>
-    <p>
-      Barrancabermeja nos recuerda que el desarrollo económico y la salud ambiental no siempre van de la mano. El Cristo Petrolero, con los brazos abiertos sobre un agua verde, es la metáfora perfecta de una ciudad que busca su equilibrio entre el progreso y la naturaleza. Documentar esta realidad con la fotografía es el primer paso para generar conciencia y exigir soluciones.
-    </p>
-    <div class="creditos">
-      Fotografía y texto · Estudiante de Ambiente y Desarrollo Sostenible · 2026<br />
-      Imágenes tomadas en espacio público · Sin personas identificables · Uso estrictamente académico<br />
-      Materia: Ambiente y Desarrollo Sostenible · Corte 2
-    </div>
+  <div class="ci">
+    <span class="ci-orn">✦</span>
+    <h2 class="ci-h">Aprender a mirar el entorno es<br><em>aprender a cuidarlo</em></h2>
+    <p class="ci-p">Este blog no es solo un requisito académico: es un ejercicio de consciencia ambiental. Cada tema visto en clase, cada salida de campo, cada fotografía tomada y cada dato registrado contribuyen a construir una mirada crítica sobre la relación entre el ser humano y el ambiente que habita. Los temas del corte 1 y corte 2 de esta materia son una invitación a observar, analizar y proponer — porque entender los problemas ambientales de nuestro entorno es el primer paso para imaginar un futuro más sostenible.</p>
+    <span class="ci-firma">Jerys Marcela Orjuela Cuevas · Ambiente y Desarrollo Sostenible · 2026</span>
   </div>
 </section>
 
 <footer>
-  Trabajo de Fotografía Ambiental · Ambiente y Desarrollo Sostenible · 2026
+  <p>Blog académico · Ambiente y Desarrollo Sostenible · Corte 1 &amp; 2 · 2026</p>
+  <span class="fbadge">Uso académico</span>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const cur  = document.getElementById('cur');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+});
+(function anim(){
+  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(anim);
+})();
+
+document.querySelectorAll('a').forEach(el => {
+  el.addEventListener('mouseenter',()=>{
+    cur.style.width='15px';cur.style.height='15px';cur.style.background='var(--amber)';
+    ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='var(--amber)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.width='10px';cur.style.height='10px';cur.style.background='var(--leaf)';
+    ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='var(--sage)';
+  });
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rev').forEach(r => obs.observe(r));
+</script>
 </body>
 </html>
